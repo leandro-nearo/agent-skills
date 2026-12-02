@@ -1,10 +1,12 @@
 # Skills personalizadas
 
-Este repositório contém [luna-slave](skills/luna-slave/SKILL.md), [likeimfive](skills/likeimfive/SKILL.md) e [noslop](skills/noslop/SKILL.md).
+- [luna-slave](skills/luna-slave/SKILL.md) delega tarefas específicas a subagentes GPT Luna e mantém as decisões técnicas com o agente principal.
+- [likeimfive](skills/likeimfive/SKILL.md) explica mudanças no código, bugs e decisões técnicas em linguagem simples, sem exigir conhecimento do projeto.
+- [noslop](skills/noslop/SKILL.md) ajuda a questionar premissas, seguir os padrões do projeto e fazer a menor mudança que resolve o problema.
 
 ## Instalar ou atualizar
 
-Execute o comando do destino desejado em qualquer diretório. Você precisa de Bash, `curl`, `tar` e `rsync`. O comando baixa as skills da branch `main` e funciona sem clone ou autenticação.
+Requer Bash, `curl`, `tar` e `rsync`. No Windows, use WSL. Execute um dos comandos abaixo em qualquer diretório, sem clone ou login.
 
 **Codex**
 
@@ -24,6 +26,4 @@ Execute o comando do destino desejado em qualquer diretório. Você precisa de B
 (installer=$(curl -qfsSL https://raw.githubusercontent.com/leandro-nearo/agent-skills/main/install.sh) && bash -s -- both <<< "$installer")
 ```
 
-O instalador cria as skills ausentes e sobrescreve os arquivos que também existem neste repositório. Ele preserva outras skills e arquivos locais adicionais.
-
-Os destinos padrão são `~/.codex/skills` e `~/.claude/skills`. Se você configurar `CODEX_HOME` ou `CLAUDE_CONFIG_DIR`, o instalador usa a pasta `skills` dentro do diretório configurado.
+Os comandos instalam ou atualizam as três skills e preservam arquivos locais adicionais. Os destinos padrão são `~/.codex/skills` e `~/.claude/skills`, com suporte a `CODEX_HOME` e `CLAUDE_CONFIG_DIR`.
