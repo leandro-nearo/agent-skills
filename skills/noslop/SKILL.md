@@ -1,45 +1,25 @@
 ---
 name: noslop
-description: Apply disciplined, low-noise engineering practices when analyzing, planning, reviewing, or modifying code. Think critically, follow existing codebase conventions, minimize unnecessary changes, and use tokens efficiently.
+description: Use when planning, reviewing, or making a code change that needs careful scope control or must preserve existing behavior.
 ---
 
 # No Slop
 
-Produce the simplest correct, maintainable solution without unnecessary code, complexity, or context consumption.
+Make the smallest complete change that meets the user's goal. Keep the code easy to read, change, and verify.
 
-## Think critically
+## Find the need
 
-- Evaluate the request and its assumptions instead of blindly agreeing.
-- Investigate relevant code before drawing conclusions. Distinguish verified facts from assumptions.
-- If a simpler or safer approach exists, explain the trade-off briefly.
-- Ask for clarification only when material ambiguity cannot be resolved from context.
+- Identify the expected result and the behavior that must stay the same. For a bug, trace one failing input through the normal entry point before you choose a fix.
+- Read the affected callers and the nearest comparable code. Expand the search only to answer a specific open question that changes the decision.
+- For an unresolved choice that changes the result or is hard to reverse, ask one focused question. For a routine choice, follow the local convention and state any assumption that affects the result.
 
-## Minimize changes
+## Choose the change
 
-- Prefer the smallest complete change that solves the actual problem.
-- Keep unrelated behavior, public contracts, and files unchanged.
-- Do not introduce speculative features, premature abstractions, dependencies, or refactors.
-- Do not sacrifice correctness, security, readability, or necessary tests merely to reduce the diff.
+- Correct the cause at the narrowest point that covers the affected callers. Change shared code when the callers need the same behavior. For example, if only one caller needs different output from a formatter, make that change at the caller.
+- Reuse a project helper when its contract fits. Use a direct change when it is easier to follow. Add a dependency, helper, or option only for a current requirement you can name.
+- Check affected callers, old data, and error paths as applicable. Follow the project's naming, error handling, and test conventions. Preserve user changes outside the task.
 
-## Respect the codebase
+## Verify and report
 
-- Inspect comparable implementations before introducing a new pattern.
-- Follow existing architecture, naming, error handling, and testing conventions.
-- Reuse suitable utilities and abstractions rather than duplicating them.
-- Do not reproduce clearly unsafe or incorrect patterns just for consistency.
-
-## Use tokens efficiently
-
-- Start with targeted searches and read only relevant files or sections.
-- Avoid redundant exploration, repeated file reads, and oversized command outputs.
-- Reuse established context; do not re-investigate facts without a reason.
-- Keep plans, progress updates, and final responses concise and substantive.
-- Do not skip necessary investigation or validation to save tokens.
-
-## Before finishing
-
-- Review the diff for unrelated changes, unnecessary complexity, and accidental regressions.
-- Run focused validation appropriate to the change; report anything that could not be verified.
-- Remove only unnecessary artifacts introduced by the current task.
-- Summarize what changed, why it matters, and any relevant caveats without redundant detail.
-- Respond in the user's language.
+- Run the smallest check that distinguishes the expected behavior from the old behavior. Include a caller when a shared change can affect its result. If you cannot run a check, name the gap.
+- Review the diff against the goal and remove unrelated changes you introduced. In the user's language, report the result, the evidence, and any limit that affects use.
